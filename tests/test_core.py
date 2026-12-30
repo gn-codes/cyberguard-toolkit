@@ -60,12 +60,12 @@ def test_ensure_dirs_creates_layout(tmp_path):
 
 @pytest.mark.parametrize(
     "raw",
-    ["password=hunter2", "PASSWORD: hunter2", "pwd = 'my secret'", "token=abc123def456", "api_key=XYZ",
+    ["password=notarealpw", "PASSWORD: notarealpw", "pwd = 'my secret'", "token=abc123def456", "api_key=XYZ",
      "Authorization: Bearer abcdefghijklmnop", "https://user:pa55word@example.test/x"],
 )
 def test_redaction_masks_secrets(raw):
     out = sanitize_text(raw)
-    for leaked in ("hunter2", "my secret", "abc123def456", "XYZ", "abcdefghijklmnop", "pa55word"):
+    for leaked in ("notarealpw", "my secret", "abc123def456", "XYZ", "abcdefghijklmnop", "pa55word"):
         assert leaked not in out
     assert "[REDACTED]" in out
 

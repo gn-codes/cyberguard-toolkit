@@ -89,7 +89,7 @@ def test_activity_log_has_started_and_completed(ctx):
 
 
 def test_secrets_in_startup_commands_are_masked_before_storage(ctx):
-    svc, *_ = service(ctx, lists={RUN_USER: [("Sync", "sync.exe --token=ABCDEF123456 --password hunter2xyz")]})
+    svc, *_ = service(ctx, lists={RUN_USER: [("Sync", "sync.exe --token=ABCDEF123456 --password notarealpwxyz")]})
     svc.run(CancelToken())
     row = ctx.config_repo.latest().startup[0]
     assert "ABCDEF123456" not in row.command and "[REDACTED]" in row.command

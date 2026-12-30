@@ -80,9 +80,9 @@ def test_latest_and_history_roundtrip(ctx):
 
 
 def test_process_names_sanitized(ctx):
-    ps = FakeNetPsutil(conns=[conn(("0.0.0.0", 9), pid=10)], names={10: "x password=hunter2.exe"})
+    ps = FakeNetPsutil(conns=[conn(("0.0.0.0", 9), pid=10)], names={10: "x password=notarealpw.exe"})
     net_service(ctx, ps).run_assessment(CancelToken())
-    assert "hunter2" not in rows(ctx, "SELECT process_name FROM network_observations")[0][0]
+    assert "notarealpw" not in rows(ctx, "SELECT process_name FROM network_observations")[0][0]
 
 
 # ---- port scan ----------------------------------------------------------------------------------------------------------
@@ -146,8 +146,8 @@ def test_scan_cancel_stores_nothing(ctx):
 def test_scan_log_never_contains_typed_text_beyond_sanitized_message(ctx):
     svc, _ = scan_service(ctx)
     with pytest.raises(InputError):
-        svc.run_scan("password=hunter2", "80", True, CancelToken())
-    assert all("hunter2" not in e.details for e in ctx.activity.recent(20))
+        svc.run_scan("password=notarealpw", "80", True, CancelToken())
+    assert all("notarealpw" not in e.details for e in ctx.activity.recent(20))
 
 
 def test_real_loopback_scan_through_service(ctx):

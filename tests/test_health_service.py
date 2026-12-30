@@ -112,9 +112,9 @@ def test_latest_and_history_roundtrip(ctx):
 def test_process_names_are_sanitized_before_storage(ctx):
     from tests.fakes import FakeProc
 
-    ps = FakePsutil(procs=[FakeProc(1, "tool password=hunter2.exe")])
+    ps = FakePsutil(procs=[FakeProc(1, "tool password=notarealpw.exe")])
     make_service(ctx, ps).run(CancelToken())
-    assert "hunter2" not in rows(ctx, "SELECT process_name FROM process_observations")[0][0]
+    assert "notarealpw" not in rows(ctx, "SELECT process_name FROM process_observations")[0][0]
 
 
 def test_dashboard_summary_queries(ctx):

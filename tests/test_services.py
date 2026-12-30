@@ -20,9 +20,9 @@ def test_second_start_does_not_recreate(tmp_path, ctx):
 
 
 def test_activity_details_are_sanitized(ctx):
-    ctx.activity.log("probe", Module.CORE, Outcome.INFO, "password=hunter2 and token=abc12345")
+    ctx.activity.log("probe", Module.CORE, Outcome.INFO, "password=notarealpw and token=abc12345")
     entry = next(e for e in ctx.activity.recent(5) if e.action == "probe")
-    assert "hunter2" not in entry.details and "abc12345" not in entry.details
+    assert "notarealpw" not in entry.details and "abc12345" not in entry.details
 
 
 def test_sql_injection_like_text_is_stored_literally(ctx):

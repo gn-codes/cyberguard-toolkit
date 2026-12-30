@@ -109,7 +109,7 @@ def test_csv_formula_injection_is_neutralised(raw):
 
 
 def test_csv_safe_masks_secrets():
-    assert "Hunter2" not in csv_safe("password=Hunter2xyz")
+    assert "Notarealpw" not in csv_safe("password=Notarealpwxyz")
 
 
 def test_findings_csv_roundtrip(ctx):
