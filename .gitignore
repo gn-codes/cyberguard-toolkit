@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build output (a release binary is only added on purpose)
+build/
+dist/
+*.spec
+
+# Local runtime data: databases, logs, exports, backups
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.log
+logs/
+backups/
+exports/
+reports_out/
+
+# Secrets and machine-specific files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# IDE and OS files
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archives
+*.zip
+
+# Keep the synthetic sample logs
+!samples/*.log

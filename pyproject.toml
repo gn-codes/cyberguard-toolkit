@@ -1,0 +1,5 @@
+# Tool configuration only. This file does not define a package or a license.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+qt_api = "pyside6"
+addopts = "-q"

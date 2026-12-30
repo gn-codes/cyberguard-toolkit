@@ -1,0 +1,6 @@
+# CyberGuard runtime dependencies (exact versions that were tested).
+# Python 3.11 on Windows 11. Install with:
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt
+PySide6-Essentials==6.12.1
+psutil==7.2.2
+reportlab==5.1.3
